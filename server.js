@@ -13,7 +13,7 @@ const EBUSD_PORT = 8889;
 const GPIO_PIN = 14;
 
 // Configuration thermostat
-const THERMOSTAT_URL = 'http://thermostat-salon.local:5000/data';
+const THERMOSTAT_URL = 'http://thermostat-salon.local/data';
 const THERMOSTAT_REFRESH_INTERVAL = 60000; // 60 secondes
 const THERMOSTAT_CONFIG_FILE = path.join(__dirname, 'thermostat-config.json');
 
@@ -105,12 +105,12 @@ function getRelayState() {
 // Fonction pour mettre à jour la LED du thermostat
 function updateThermostatLED(state) {
     const ledState = state ? 'on' : 'off';
-    const url = new URL('http://thermostat-salon.local:5000/api/led/heating');
+    const url = new URL('http://thermostat-salon.local/api/led/heating');
 
     const postData = JSON.stringify({ state: ledState });
     const options = {
         hostname: url.hostname,
-        port: url.port || 5000,
+        port: url.port || 80,
         path: url.pathname,
         method: 'POST',
         headers: {
@@ -277,7 +277,7 @@ function fetchThermostatData() {
         const url = new URL(THERMOSTAT_URL);
         const options = {
             hostname: url.hostname,
-            port: url.port || 5000,
+            port: url.port || 80,
             path: url.pathname,
             method: 'GET',
             timeout: 5000
